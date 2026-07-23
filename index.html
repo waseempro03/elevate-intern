@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focusly — One quiet hour at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7 L12 12 L15.5 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Focusly
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav">
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cta" class="nav-cta">Start a session</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">A timer for people who overthink starting</p>
+          <h1>Sit down. Press start.<br>Let the hour hold you.</h1>
+          <p class="hero-sub">
+            Focusly is a single-purpose timer for deep work. No streaks to protect,
+            no leaderboard to feed — just one honest ring counting down the time
+            you promised yourself.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary">Start a free session</a>
+            <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+          </div>
+          <p class="hero-note">No account needed for your first 5 sessions.</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="timer-ring" viewBox="0 0 240 240" width="240" height="240">
+            <circle class="ring-track" cx="120" cy="120" r="104" />
+            <circle class="ring-progress" cx="120" cy="120" r="104" />
+            <text x="120" y="112" class="ring-time">32:08</text>
+            <text x="120" y="136" class="ring-label">DEEP WORK</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <h2>Three steps. That's the whole app.</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-mark">Set</span>
+            <h3>Pick a length</h3>
+            <p>25, 50, or 90 minutes. Choose the one that matches the size of the thing you're avoiding.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-mark">Start</span>
+            <h3>The ring begins closing</h3>
+            <p>A single quiet ring fills in, with no notifications, no ticking sound, no pressure.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-mark">Stop</span>
+            <h3>A soft chime, then rest</h3>
+            <p>When time's up, Focusly logs the session and gets out of your way for a proper break.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <h2>Plans that stay out of your way</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <p class="price">₹0</p>
+            <ul>
+              <li>5 sessions a day</li>
+              <li>25 / 50 minute timers</li>
+              <li>Session history, 7 days</li>
+            </ul>
+            <a href="#cta" class="btn btn-ghost btn-block">Start free</a>
+          </article>
+          <article class="price-card price-card--highlight">
+            <h3>Focus+</h3>
+            <p class="price">₹149<span>/mo</span></p>
+            <ul>
+              <li>Unlimited sessions</li>
+              <li>Custom timer lengths</li>
+              <li>Full session history</li>
+              <li>Ambient sound packs</li>
+            </ul>
+            <a href="#cta" class="btn btn-primary btn-block">Go Focus+</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2>Questions people actually ask</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need to make an account?</summary>
+            <p>No — your first five sessions run with nothing to sign up for. An account just carries your history across devices.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes. Once the page loads, the timer keeps running even if your connection drops.</p>
+          </details>
+          <details>
+            <summary>Can I change the session length mid-way?</summary>
+            <p>You can pause and restart with a new length, but the ring won't jump — Focusly treats a change of mind as a new session.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="cta">
+      <div class="container final-cta-inner">
+        <h2>Your next hour is still unclaimed.</h2>
+        <p>Set it aside for one thing. Focusly will hold the time.</p>
+        <a href="#" class="btn btn-primary btn-lg">Start a free session</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7 L12 12 L15.5 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Focusly
+        </a>
+        <p>A quieter way to keep time.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </nav>
+
+      <div class="footer-social">
+        <h4>Follow along</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Focusly on Twitter">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.2 4.2 0 0 1-1.9.1 4.1 4.1 0 0 0 3.9 2.9A8.3 8.3 0 0 1 2 18.6a11.6 11.6 0 0 0 6.3 1.9c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1Z"/></svg>
+          </a>
+          <a href="#" aria-label="Focusly on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a10 10 0 0 1 5.2 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <a href="#" aria-label="Focusly on Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5Zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5ZM17.8 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.8 6Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Focusly. Built as a Web Development Internship task.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    navToggle.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.classList.toggle('is-active', isOpen);
+    });
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.classList.remove('is-active');
+      });
+    });
+  </script>
+</body>
+</html>
