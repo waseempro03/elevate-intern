@@ -1,0 +1,373 @@
+:root {
+  --bg: #EEF1F6;
+  --card: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #6B7684;
+  --line: #E5E9F0;
+  --accent: #0F6E5D;
+  --accent-dark: #0B5548;
+  --accent-soft: #E4F3EF;
+  --danger: #D64545;
+  --danger-soft: #FBE9E9;
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(15, 110, 93, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(15, 110, 93, 0.05), transparent 40%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 20px;
+  color: var(--ink);
+}
+
+.app-container {
+  background: var(--card);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  padding: 32px 32px 26px;
+  box-shadow: 0 1px 2px rgba(20, 30, 45, 0.04), 0 20px 40px -18px rgba(20, 30, 45, 0.22);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  margin-bottom: 26px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 16px -6px rgba(15, 110, 93, 0.5);
+}
+
+h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #17A589);
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+/* ---------- Input ---------- */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 13px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-family: inherit;
+  outline: none;
+  background: #FBFCFE;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#taskInput::placeholder {
+  color: #9AA5B1;
+}
+
+#taskInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 110, 93, 0.12);
+  background: #fff;
+}
+
+#addBtn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+#addBtn:hover {
+  background: var(--accent-dark);
+}
+
+#addBtn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Filters ---------- */
+.filter-section {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn.active {
+  background: var(--card);
+  color: var(--accent-dark);
+  box-shadow: 0 1px 3px rgba(20, 30, 45, 0.1);
+}
+
+/* ---------- Task list ---------- */
+#taskList {
+  list-style: none;
+  max-height: 340px;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+#taskList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  animation: fadeIn 0.2s ease-in;
+}
+
+#taskList li:last-child {
+  border-bottom: none;
+}
+
+#taskList li .task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Custom checkbox */
+#taskList li input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #C7CED8;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+#taskList li input[type="checkbox"]:hover {
+  border-color: var(--accent);
+}
+
+#taskList li input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#taskList li input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.task-text {
+  word-break: break-word;
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+#taskList li.completed .task-text {
+  text-decoration: line-through;
+  color: #B0B8C2;
+}
+
+.delete-btn {
+  border: none;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+#taskList li:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 34px 10px 26px;
+  color: var(--muted);
+}
+
+.empty-state.show {
+  display: block;
+}
+
+.empty-state p {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.empty-state span {
+  font-size: 13px;
+}
+
+/* ---------- Footer ---------- */
+.footer-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#taskCount {
+  font-weight: 600;
+}
+
+#clearCompleted {
+  border: none;
+  background: none;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  transition: opacity 0.15s ease;
+}
+
+#clearCompleted:hover {
+  opacity: 0.7;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 400px) {
+  .app-container {
+    padding: 24px 20px 20px;
+  }
+}
