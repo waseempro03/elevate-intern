@@ -1,0 +1,16 @@
+{
+  "name": "books-rest-api",
+  "version": "1.0.0",
+  "description": "A simple REST API to manage a list of books using Node.js and Express (Task 3 - Web Development Internship).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["rest-api", "express", "nodejs", "crud"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
