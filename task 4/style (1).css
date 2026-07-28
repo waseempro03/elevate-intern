@@ -1,0 +1,442 @@
+/* =====================================================
+   BASE / RESET
+   ===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #222;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+/* =====================================================
+   DESKTOP BASE LAYOUT
+   (Originally fixed-width — this was the "desktop-only"
+   version before the mobile-friendly pass below)
+   ===================================================== */
+.container {
+  width: 960px;       /* fixed width — the main culprit that broke mobile */
+  max-width: 100%;    /* safety net so it never exceeds the viewport */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1b2430;
+}
+
+.logo span {
+  color: #0f6e5d;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.main-nav a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover {
+  color: #0f6e5d;
+}
+
+/* Hamburger + checkbox hidden on desktop */
+.nav-toggle,
+.hamburger {
+  display: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #f4f7f9;
+  padding: 70px 0;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  margin-bottom: 18px;
+  color: #1b2430;
+}
+
+.hero-text p {
+  font-size: 17px;
+  color: #555;
+  margin-bottom: 26px;
+  max-width: 460px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #0f6e5d;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #0b5548;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ---------- Services ---------- */
+.services {
+  padding: 80px 0;
+}
+
+.services h2,
+.work h2,
+.pricing h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 40px;
+  color: #1b2430;
+}
+
+.service-grid {
+  display: flex;
+  gap: 30px;
+}
+
+.service-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(20, 30, 45, 0.06);
+}
+
+.service-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+  color: #1b2430;
+}
+
+.service-card p {
+  font-size: 14.5px;
+  color: #666;
+}
+
+/* ---------- Work / Gallery ---------- */
+.work {
+  background: #f4f7f9;
+  padding: 80px 0;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gallery img {
+  width: 280px;      /* fixed width thumbnail — needs to flex on mobile */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ---------- Pricing ---------- */
+.pricing {
+  padding: 80px 0;
+}
+
+.price-table {
+  display: flex;
+  gap: 24px;
+}
+
+.price-card {
+  flex: 1;
+  text-align: center;
+  padding: 34px 20px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.price-card.featured {
+  background: #0f6e5d;
+  color: #fff;
+  border: none;
+  transform: scale(1.05);
+}
+
+.price-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.price-card .price {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #1b2430;
+  color: #cfd5dc;
+  padding: 50px 0 20px;
+}
+
+.footer-inner {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 30px;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  color: #8b94a1;
+  border-top: 1px solid #333d4a;
+  padding-top: 18px;
+}
+
+
+/* =====================================================
+   MOBILE-FRIENDLY MEDIA QUERIES
+   Breakpoint 1: tablets and small laptops (<= 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+
+  .container {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  /* --- Nav: collapse into a stacked slide-down menu --- */
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px 0;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #1b2430;
+    border-radius: 2px;
+  }
+
+  .main-nav {
+    flex-basis: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 10px;
+  }
+
+  .main-nav li {
+    border-top: 1px solid #eee;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 12px 4px;
+  }
+
+  /* Toggle menu open when checkbox is checked */
+  .nav-toggle:checked ~ .main-nav {
+    max-height: 300px;
+  }
+
+  /* --- Hero: stack text above image, shrink font sizes --- */
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .hero-text p {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 15.5px;
+  }
+
+  /* --- Services: stack cards vertically --- */
+  .services,
+  .work,
+  .pricing {
+    padding: 50px 0;
+  }
+
+  .services h2,
+  .work h2,
+  .pricing h2 {
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
+
+  .service-grid {
+    flex-direction: column;
+  }
+
+  /* --- Gallery: 2-up flexible grid instead of fixed px thumbnails --- */
+  .gallery {
+    justify-content: center;
+  }
+
+  .gallery img {
+    width: calc(50% - 10px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* --- Pricing: stack cards, remove "featured" zoom --- */
+  .price-table {
+    flex-direction: column;
+  }
+
+  .price-card.featured {
+    transform: none;
+  }
+
+  /* --- Footer: stack columns --- */
+  .footer-inner {
+    flex-direction: column;
+    gap: 26px;
+  }
+}
+
+
+/* =====================================================
+   Breakpoint 2: small phones (<= 480px)
+   ===================================================== */
+@media (max-width: 480px) {
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero-text h1 {
+    font-size: 23px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+    padding: 13px 0;
+  }
+
+  /* Gallery drops to a single column on very small screens */
+  .gallery img {
+    width: 100%;
+  }
+
+  .price-card .price {
+    font-size: 24px;
+  }
+}
